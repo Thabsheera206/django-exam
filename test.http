@@ -1,0 +1,81 @@
+#user registration
+### 
+POST http://127.0.0.1:8000/services/
+Content-Type: application/json
+
+{
+    "customer_name":"manu",
+    "vehicle_number":"KL100",
+    "vehicle_type":"Bike",
+    "service_type":"Oil change",
+    "service_date":"2026-07-12",
+    "description":"For service",
+    "estimated_cost":"3000",
+    "email":"manu@gmail.com",
+    "password":"manu12"
+
+
+}
+
+#user login
+###
+POST http://127.0.0.1:8000/services/
+Content-Type: application/json
+
+{
+    "customer_name":"manu",
+    "vehicle_number":"KL101",
+    "vehicle_type":"Bike",
+    "service_type":"Oil change",
+    "service_date":"2026-07-12",
+    "description":"For service",
+    "estimated_cost":"3000",
+    "password":"manu12"
+}
+
+
+#token authentication
+###
+POST http://127.0.0.1:8000/api-token-auth/
+Content-Type: application/json
+
+{
+    "username": "manu",
+    "password": "manu12"
+}
+@token: "b94fb578a6a9edc54d6b5832e0e953e0106e58dd"
+
+
+#read all requests
+### 
+GET http://127.0.0.1:8000/services/
+Authorization: Token b94fb578a6a9edc54d6b5832e0e953e0106e58dd
+
+#read a single request
+### 
+GET http://127.0.0.1:8000/services/1/
+Authorization: Token b94fb578a6a9edc54d6b5832e0e953e0106e58dd
+
+
+
+#update a request
+###
+PUT http://127.0.0.1:8000/services/1/
+Content-Type: application/json
+Authorization: Token b94fb578a6a9edc54d6b5832e0e953e0106e58dd
+
+{
+    "customer_name": "manu",
+    "vehicle_number": "KL100",
+    "vehicle_type": "car",
+    "service_type": "General Service",
+    "service_date": "2026-08-12",
+    "description": "For service ",
+    "estimated_cost": 2500,
+    "status": "completed"
+}
+
+#delete a request
+###
+DELETE http://127.0.0.1:8000/services/2/
+Authorization: Token b94fb578a6a9edc54d6b5832e0e953e0106e58dd
